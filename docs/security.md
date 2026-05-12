@@ -43,6 +43,8 @@ Recommended JWT claims:
 
 Refresh tokens can be added after the first working auth flow.
 
+Access tokens should be signed by Identity Service. The signing secret must come from external configuration in shared or production-like environments.
+
 ## Logging Safety
 
 Do not log:
@@ -55,4 +57,3 @@ Do not log:
 ## Service-To-Service Security
 
 For local development, internal services can trust gateway-routed traffic. A future production design should add service-to-service authentication with mTLS or signed internal tokens.
-

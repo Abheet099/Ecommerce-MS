@@ -8,6 +8,7 @@
 - Define domain model
 - Define checkout saga
 - Define API and event contracts
+- Define engineering standards and code structure expectations
 
 ## Phase 2: Foundation
 
@@ -68,4 +69,3 @@
 - Add contract tests
 - Add CI pipeline
 - Harden Docker Compose setup
-

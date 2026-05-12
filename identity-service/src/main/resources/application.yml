@@ -1,0 +1,35 @@
+spring:
+  application:
+    name: identity-service
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.security.servlet.UserDetailsServiceAutoConfiguration
+  datasource:
+    url: ${IDENTITY_DB_URL:jdbc:postgresql://localhost:5432/ecommerce_ms}
+    username: ${IDENTITY_DB_USERNAME:ecommerce}
+    password: ${IDENTITY_DB_PASSWORD:ecommerce}
+  flyway:
+    enabled: true
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+
+server:
+  port: 8081
+
+logging:
+  level:
+    root: INFO
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+security:
+  jwt:
+    issuer: ${JWT_ISSUER:ecommerce-ms-identity-service}
+    secret: ${JWT_SECRET:local-development-secret-key-that-is-at-least-32-bytes}
+    access-token-ttl: ${JWT_ACCESS_TOKEN_TTL:1h}
